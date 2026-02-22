@@ -2,7 +2,8 @@
   "name": "laboratory-api",
   "type": "module",
   "scripts": {
-    "mock-server": "tsx watch src/index.ts"
+    "mock-server": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
   },
   "author": "Lemoncode",
   "license": "MIT",

@@ -1,44 +1,27 @@
-import { Hono } from 'hono';
-import { logger } from 'hono/logger';
-import { cors } from 'hono/cors';
-import { serve } from '@hono/node-server';
-import { characters } from './mock-data.js';
-import { CharacterListResponse } from './model.js';
+import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHandler } from 'graphql-http/lib/use/express';
+import { schema } from './graphql/schema.js';
+import { resolvers } from './graphql/resolver.js';
 
-let db = {
-  characters,
-};
+const PORT = 3000;
+const app = express();
+app.use(express.json());
 
-const app = new Hono();
-app.use(logger());
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use('/', express.static(path.resolve(__dirname, '../public')));
 
-app.use('/api/*', cors());
 
-app.get('/api/character', async (context) => {
-  const response: CharacterListResponse = {
-    info: {
-      count: db.characters.length,
-    },
-    results: db.characters,
-  };
-  return context.json(response);
+app.use('/graphql', createHandler({ schema, rootValue: resolvers }));
+app.use('/playground', async (req, res) => {
+  res.sendFile(path.resolve(__dirname, 'graphql/playground.html'));
 });
 
-app.get('/api/character/:id', (context) => {
-  return context.json(
-    db.characters.find((c) => c.id === Number(context.req.param('id')))
+app.listen(PORT, () => {
+  console.log(`Server running http://localhost:${PORT}`);
+  console.log(
+    `GraphQL Playground running at http://localhost:${PORT}/playground`
   );
-});
-
-app.put('/api/character/:id', async (context) => {
-  const id = Number(context.req.param('id'));
-  const character = await context.req.json();
-  db.characters = db.characters.map((c) =>
-    c.id === id ? { ...c, ...character } : c
-  );
-  return context.body(null, 204);
-});
-
-serve({ fetch: app.fetch, port: 3000 }, (info) => {
-  console.log(`API running on ${info.port}`);
+  console.log(`GraphQL Server ready at por http://localhost:${PORT}/graphql`);
 });
