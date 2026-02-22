@@ -1,7 +1,6 @@
-import { Character } from "./model.js";
+import { Character } from "./models/index.js";
 
-
-export const characters: Character[] = [
+export const mockCharacters: Character[] = [
   {
     id: 1,
     name: 'Rick Sanchez',
