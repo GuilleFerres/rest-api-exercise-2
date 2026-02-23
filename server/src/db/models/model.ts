@@ -15,9 +15,9 @@ export interface Character {
   };
   image: string;
   episode: string[];
+  bestSentence?: string;
   url: string;
   created: string;
-  bestSentence?: string;
 }
 
 export interface CharacterListResponse {
@@ -25,4 +25,9 @@ export interface CharacterListResponse {
     count: number;
   };
   results: Character[];
+}
+
+export interface CharacterEdit {
+  id: number;
+  bestSentence: string;
 }

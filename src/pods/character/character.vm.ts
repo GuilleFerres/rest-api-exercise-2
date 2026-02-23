@@ -15,6 +15,7 @@ export interface Character {
   };
   image: string;
   episode: string[];
+  bestSentence: string;
   url: string;
   created: string;
 }
@@ -37,5 +38,6 @@ export const createEmptyCharacter = (): Character => ({
   image: '',
   episode: [],
   url: '',
+  bestSentence: '',
   created: '',
 });

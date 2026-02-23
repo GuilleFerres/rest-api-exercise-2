@@ -72,6 +72,7 @@ export const mockCharacterCollection: Character[] = [
     "https://rickandmortyapi.com/api/episode/51"
     ],
     url: "https://rickandmortyapi.com/api/character/1",
+    bestSentence: "Wubba Lubba Dub Dub!",
     created: "2017-11-04T18:48:46.250Z"
     },
     {
@@ -140,6 +141,7 @@ export const mockCharacterCollection: Character[] = [
     "https://rickandmortyapi.com/api/episode/50",
     "https://rickandmortyapi.com/api/episode/51"
     ],
+    bestSentence: "Aw, jeez, Rick!",
     url: "https://rickandmortyapi.com/api/character/2",
     created: "2017-11-04T18:50:21.651Z"
   },
