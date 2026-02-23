@@ -24,5 +24,15 @@ export const schema = graphql(`
 
   type Query {
     characters: [Character!]!
+    character(id: ID!): Character!
+  }
+
+  input CharacterInput {
+    id: ID!
+    bestSentence: String!
+  }
+
+  type Mutation {
+    saveCharacterBestSentence(character: CharacterInput!): Boolean!
   }
 `);
