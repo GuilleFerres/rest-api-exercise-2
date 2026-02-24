@@ -53,15 +53,36 @@ export const getCharacter = async (id: number): Promise<CharacterEntityApi> => {
 }
 
 export const searchCharacters = async (query: string): Promise<CharacterEntityApi[]> => {
-  const { data } = await axios.get(`${url}/?${query}`);
+  const queryString = `
+    query ($query: String!) {
+      searchCharacters(query: $query) {
+        id
+        name
+        status
+        species
+        type
+        gender
+        origin {
+          name
+          url
+        }
+        location {
+          name
+          url
+        }
+        image
+        episode
+        bestSentence
+        url
+        created
+      }
+    }
+  `;
 
-  if (!data || !data.results) {
-    throw new Error('No characters found');
-  }
-  return data.results as CharacterEntityApi[];
+  const { searchCharacters } = await graphql<{ searchCharacters: CharacterEntityApi[] }, { query: string }>({
+    query: queryString,
+    variables: { query },
+  });
+
+  return searchCharacters;
 }
-
-export const deleteCharacter = async (id: number): Promise<boolean> => {
-  characterCollection = characterCollection.filter((c) => c.id !== id);
-  return true;
-};

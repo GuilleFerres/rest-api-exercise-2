@@ -25,6 +25,7 @@ export const schema = graphql(`
   type Query {
     characters: [Character!]!
     character(id: ID!): Character!
+    searchCharacters(query: String!): [Character!]!
   }
 
   input CharacterInput {
@@ -34,5 +35,5 @@ export const schema = graphql(`
 
   type Mutation {
     saveCharacterBestSentence(character: CharacterInput!): Boolean!
-  }
+  }  
 `);
